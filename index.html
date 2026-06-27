@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soundflow - Discover New Music</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+      
+      * {
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+        min-height: 100vh;
+      }
+
+      .cta-section {
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .cta-container {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6d28d9 100%);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(79, 70, 229, 0.3);
+      }
+
+      /* Animated background blobs */
+      .cta-container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      .cta-container::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -5%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 10s ease-in-out infinite reverse;
+        z-index: 0;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(30px); }
+      }
+
+      /* Content animation */
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .content-left {
+        animation: slideInLeft 0.8s ease-out;
+        position: relative;
+        z-index: 1;
+      }
+
+      .buttons-right {
+        animation: slideInRight 0.8s ease-out 0.2s both;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Badge styling */
+      .badge {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        display: inline-block;
+        transition: all 0.3s ease;
+      }
+
+      .badge:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+      /* Heading gradient */
+      .heading {
+        background: linear-gradient(to right, #ffffff, #e0e7ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -1px;
+      }
+
+      /* Primary Button */
+      .btn-primary {
+        background: #ffffff;
+        color: #4f46e5;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        transition: left 0.4s ease;
+        z-index: -1;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        background: #f0f4ff;
+      }
+
+      .btn-primary:active {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5), 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Secondary Button */
+      .btn-secondary {
+        background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+      }
+
+      .btn-secondary::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+        z-index: 0;
+      }
+
+      .btn-secondary:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4);
+      }
+
+      .btn-secondary:active {
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5), 0 15px 40px rgba(236, 72, 153, 0.4);
+      }
+
+      /* Button text positioning */
+      .btn-primary span,
+      .btn-secondary span {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Description text */
+      .description-text {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.8;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .cta-container::before {
+          width: 300px;
+          height: 300px;
+          top: -40%;
+          right: -20%;
+        }
+
+        .cta-container::after {
+          width: 250px;
+          height: 250px;
+          bottom: -30%;
+          left: -15%;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+          width: 100%;
+        }
+      }
+
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <section class="cta-section min-h-screen flex items-center justify-center p-4" aria-label="Soundflow call to action">
+      <div class="cta-container text-white w-full max-w-3xl p-8 md:p-12 flex flex-col lg:flex-row justify-between items-center rounded-3xl gap-8">
+        
+        <div class="content-left flex-1 text-center lg:text-left">
+          <span class="badge uppercase tracking-widest text-xs font-bold px-4 py-2 rounded-full mb-6">
+            ✨ Soundflow
+          </span>
+          
+          <h1 class="heading font-black text-5xl md:text-6xl mb-4 leading-tight">
+            Discover New Music
+          </h1>
+          
+          <p class="description-text text-lg md:text-lg mb-8 max-w-md">
+            Stream your favorite tracks and discover new artists tailored to your taste.
+          </p>
+        </div>
+
+        <div class="buttons-right flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+          <a 
+            href="/learn-more"
+            class="btn-primary px-8 py-4 font-bold rounded-xl transition text-center text-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-600"
+            aria-label="Learn more about Soundflow">
+            <span>Learn more</span>
+          </a>
+          <a 
+            href="/start-listening"
+            class="btn-secondary px-8 py-4 font-bold rounded-xl transition text-center text-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-pink-500"
+            aria-label="Start listening now">
+            <span>Start listening</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
